@@ -2,8 +2,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <!-- 🎯 全載具核心天線：加入最標準的縮放網頁視窗雷達，確保行動裝置完美適應 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>巴比美語補習班 | 專屬學員報名系統</title>
     <style>
         :root {
@@ -30,14 +29,12 @@
             margin: 0 auto;
             background: #fff;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            width: 100%;
         }
 
         .page {
             padding: 30px 40px;
         }
 
-        /* 🎯 任務 2：第一頁抬頭最上方動態智慧生產字樣（原樣原封不動，不破壞版面） */
         .dynamic-top-banner {
             font-size: 15px;
             font-weight: bold;
@@ -50,7 +47,6 @@
             display: inline-block;
         }
 
-        /* 經典頂部：左資料、右相片 */
         .header-section {
             display: flex;
             justify-content: space-between;
@@ -139,7 +135,6 @@
             border-radius: 4px 4px 0 0;
         }
 
-        /* 🔒 守護方格地基：死死鎖定傳統表格排版，不使用任何手機端拆散方格的規則 */
         table {
             width: 100%;
             border-collapse: collapse;
@@ -407,7 +402,6 @@
             .extra-summer-box { border: 1px solid #666; background-color: transparent; }
         }
 
-        /* 改用橫向溢位自動縮放護盾，手機平板電腦 100% 畫面完美自適應 */
         @media (max-width: 768px) {
             body { padding: 8px; }
             .page { padding: 15px 10px; }
@@ -600,7 +594,7 @@
             <div class="terms-list">
                 <div class="term-item">
                     <strong>1. 審閱權與退費規定 / Refund Policy：</strong><br>
-                    依據「桃園市短期補習班退費管理自治條例」規定辦理。家長攜回審閱期至少五日。開課前30日前退費者，退還全額；開課前1日至29日退費者，退還90%；開課後5日內要求退費者，退還80%；上課未逾全期1/3期間內要求退費者，退還50%；開超過全期1/3學期者不予退費。教材發放後亦不予退還。<br>
+                    依據「桃園市短期補習班退費管理自治條例」規定辦理。家長攜回審閱期至少五日。開課前30日前退費者，退還全額；開課前1日至29日退費者，退還90%；開課後5日內要求退費者，退還80%；上課未逾全期1/3期間內要求退費者，退還50%；超過全期1/3學期者不予退費。教材發放後亦不予退還。<br>
                     <span style="color: #555; font-style: italic;">Refunds are processed in accordance with the "Taoyuan Short-term Cram School Refund Management Regulations." Parents have at least a 5-day contract review period. A 100% refund is issued if requested 30 days prior to the course start date; a 90% refund if requested 1 to 29 days prior; an 80% refund within the first 5 days of class; a 50% refund if requested after the 6th day but before completing 1/3 of the total course duration. No refunds will be issued after 1/3 of the course duration has passed. No refunds on textbook or material fees once distributed.</span>
                 </div>
                 <div class="term-item">
@@ -633,7 +627,8 @@
                     </div>
                     <div class="signature-row">
                         <span>日期 Date</span>
-                        <input type="date" name="parent_sig_date" class="signature-input" required>
+                        <!-- 🎯 自動時間感應 ID -->
+                        <input type="date" name="parent_sig_date" id="parentSigDate" class="signature-input" required>
                     </div>
                 </div>
 
@@ -644,7 +639,8 @@
                     </div>
                     <div class="signature-row">
                         <span>日期 Date</span>
-                        <input type="date" name="teacher_sig_date" class="signature-input">
+                        <!-- 🎯 自動時間感應 ID -->
+                        <input type="date" name="teacher_sig_date" id="teacherSigDate" class="signature-input">
                     </div>
                 </div>
             </div>
@@ -670,6 +666,11 @@ window.onload = function() {
     document.getElementById('subTitleDisplay').innerHTML = "Bobby English School - " + TARGET_COURSE + " Enrollment Form";
     document.getElementById('dynamicBannerDisplay').innerHTML = TARGET_COURSE + " 專屬智慧報名系統";
     
+    // 🎯 自動時光晶片：開啟頁面自動帶入當天日期
+    var today = new Date().toISOString().split('T')[0];
+    if (document.getElementById('parentSigDate')) document.getElementById('parentSigDate').value = today;
+    if (document.getElementById('teacherSigDate')) document.getElementById('teacherSigDate').value = today;
+
     calculateTuition();
 };
 
@@ -698,7 +699,6 @@ function calculateTuition() {
     document.getElementById('summer_weeks_selected').value = weeks + "週";
     document.getElementById('summer_pm_selected').value = hasPM ? "加購下午班" : "無加購";
     
-    // 🎯 黃金細節二對齊：即時更新時強制補回前方的 "$" 符號
     totalInput.value = "$" + finalTotal;
 
     timeDisplay.innerText = "每週二、三、四 早上 9:00-12:00a.m.";
@@ -756,15 +756,18 @@ document.getElementById('enrollmentForm').addEventListener('submit', function(e)
     
     var googleAppsScriptUrl = "https://script.google.com/macros/s/AKfycbxt07hF-qkXePULEBjuCpzdWnaeNWsTlQV7dRhch_iBwtVePOIJzldTAsR0LothoQ1l/exec";
     
+    // 🎯 核心補強：加入 mode: 'no-cors' 避開 Cross-Origin 跨域安全性阻斷
     fetch(googleAppsScriptUrl, {
         method: 'POST',
+        mode: 'no-cors',
         body: new URLSearchParams(new FormData(form))
     })
     .then(function() {
         alert("🎉 巴比美語：單一課程專屬雲端連線登記成功！");
         form.submit(); 
     })
-    .catch(function() {
+    .catch(function(error) {
+        console.warn("GAS Sync notice:", error);
         form.submit();
     });
 });
